@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcelo Calcina Mollo — Desarrollador de Software | Sistemas Web Empresariales</title>
+<meta name="description" content="Marcelo Calcina Mollo, desarrollador de software especializado en sistemas web empresariales: control de acceso QR, inventario y gestión administrativa con Laravel, MySQL y Node.js.">
+<meta name="keywords" content="desarrollador web Bolivia, Laravel, MySQL, sistemas empresariales, control QR, desarrollo de software">
+<meta name="author" content="Marcelo Calcina Mollo">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marcelo Calcina Mollo — Desarrollador de Software">
+<meta property="og:description" content="Sistemas web reales para empresas: control de acceso QR, inventario y gestión administrativa. Laravel · MySQL · Node.js.">
+<meta property="og:url" content="https://tudominio.com">
+<meta property="og:image" content="https://tudominio.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000'/%3E%3Ctext x='50' y='66' font-family='monospace' font-weight='700' font-size='46' fill='%23fff' text-anchor='middle'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.0.3/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.0.3/index.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Marcelo Calcina Mollo",
+  "jobTitle": "Desarrollador de Software",
+  "url": "https://tudominio.com",
+  "sameAs": [
+    "https://www.linkedin.com/in/marcelo-williams-calcina-mollo-883535124/",
+    "https://www.facebook.com/marcelowilliams.calcinamollo",
+    "https://x.com/Wil22262Marcelo",
+    "https://www.youtube.com/@Chelo-rp3gv/playlists"
+  ],
+  "knowsAbout": ["Laravel", "Node.js", "MySQL", "SQL Server", "MongoDB", "PostgreSQL", "JavaScript", "Bootstrap", "Tailwind CSS"]
+}
+</script>
+
+<style>
+/* =========================================================
+   1. VARIABLES DE COLOR (paleta OKLCH proporcionada)
+   ========================================================= */
+:root {
+  --background: oklch(0.9900 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover: oklch(0.9900 0 0);
+  --popover-foreground: oklch(0 0 0);
+  --primary: oklch(0 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.9400 0 0);
+  --secondary-foreground: oklch(0 0 0);
+  --muted: oklch(0.9700 0 0);
+  --muted-foreground: oklch(0.4400 0 0);
+  --accent: oklch(0.9400 0 0);
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(0.6300 0.1900 23.0300);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9200 0 0);
+  --input: oklch(0.9400 0 0);
+  --ring: oklch(0 0 0);
+
+  --font-sans: "Geist Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --shadow-sm: 0px 1px 2px 0px oklch(0 0 0 / 0.06), 0px 1px 2px -1px oklch(0 0 0 / 0.06);
+  --shadow-md: 0px 4px 10px -2px oklch(0 0 0 / 0.08);
+  --shadow-lg: 0px 12px 28px -8px oklch(0 0 0 / 0.14);
+
+  --container: 1180px;
+  --nav-h: 68px;
+}
+
+.dark {
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.1400 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.1800 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.2500 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.2300 0 0);
+  --muted-foreground: oklch(0.7200 0 0);
+  --accent: oklch(0.3200 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.6900 0.2000 23.9100);
+  --destructive-foreground: oklch(0 0 0);
+  --border: oklch(0.2600 0 0);
+  --input: oklch(0.3200 0 0);
+  --ring: oklch(0.7200 0 0);
+
+  --shadow-sm: 0px 1px 2px 0px oklch(0 0 0 / 0.4);
+  --shadow-md: 0px 4px 12px -2px oklch(0 0 0 / 0.5);
+  --shadow-lg: 0px 16px 32px -8px oklch(0 0 0 / 0.6);
+}
+
+/* =========================================================
+   2. RESET & BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color .35s ease, color .35s ease;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+ul { list-style: none; }
+input, textarea { font: inherit; color: inherit; }
+
+::selection { background: var(--foreground); color: var(--background); }
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section { padding: clamp(64px, 9vw, 128px) 0; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  margin-bottom: 16px;
+}
+.eyebrow::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+
+.section-head { max-width: 620px; margin-bottom: 56px; }
+.section-head h2 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 14px; }
+.section-head p { color: var(--muted-foreground); font-size: 16px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius-lg);
+  font-size: 14.5px;
+  font-weight: 500;
+  transition: transform .18s ease, background-color .18s ease, border-color .18s ease, opacity .18s ease;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.btn-primary:hover { transform: translateY(-2px); opacity: .88; }
+.btn-outline { background: transparent; color: var(--foreground); border: 1px solid var(--border); }
+.btn-outline:hover { background: var(--accent); transform: translateY(-2px); }
+.btn-sm { padding: 9px 16px; font-size: 13px; }
+.btn:active { transform: translateY(0); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border: 1px solid var(--border);
+}
+
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px oklch(0.72 0.19 149 / .15); }
+
+/* window chrome — elemento firma reutilizado */
+.win-chrome { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.win-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+
+/* reveal on scroll */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   3. NAVBAR
+   ========================================================= */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--nav-h);
+  display: flex; align-items: center;
+  background: color-mix(in oklch, var(--background) 82%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.logo-mark {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: var(--primary); color: var(--primary-foreground);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+}
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  padding: 9px 14px; font-size: 14px; color: var(--muted-foreground);
+  border-radius: var(--radius-md); transition: color .15s ease, background-color .15s ease;
+}
+.nav-links a:hover { color: var(--foreground); background: var(--accent); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+
+.theme-toggle {
+  width: 38px; height: 38px; border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  transition: background-color .15s ease;
+}
+.theme-toggle:hover { background: var(--accent); }
+.theme-toggle svg { width: 17px; height: 17px; }
+.icon-sun { display: none; }
+.dark .icon-sun { display: block; }
+.dark .icon-moon { display: none; }
+
+.hamburger {
+  display: none; width: 38px; height: 38px; border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  align-items: center; justify-content: center;
+}
+.hamburger svg { width: 18px; height: 18px; }
+
+.mobile-menu {
+  position: fixed; inset: var(--nav-h) 0 0 0; z-index: 99;
+  background: var(--background);
+  transform: translateX(100%);
+  transition: transform .32s ease;
+  overflow-y: auto;
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu .container { padding-top: 24px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 4px; }
+.mobile-menu a { padding: 16px 4px; font-size: 18px; border-bottom: 1px solid var(--border); }
+.mobile-menu .btn { margin-top: 20px; }
+
+/* =========================================================
+   4. HERO
+   ========================================================= */
+.hero { padding: clamp(56px, 10vw, 120px) 0 clamp(48px, 8vw, 96px); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+.hero h1 {
+  font-size: clamp(38px, 5.6vw, 68px);
+  margin-bottom: 20px;
+}
+.hero h1 .muted-word { color: var(--muted-foreground); }
+.hero-lede { font-size: clamp(17px, 1.6vw, 20px); margin-bottom: 14px; font-weight: 500; }
+.hero-desc { color: var(--muted-foreground); font-size: 16px; max-width: 480px; margin-bottom: 34px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+.hero-meta { display: flex; gap: 22px; flex-wrap: wrap; }
+.hero-meta-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted-foreground); }
+
+/* terminal visual */
+.terminal { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); position: relative; }
+.terminal-body { padding: 22px 20px; font-family: var(--font-mono); font-size: 13px; background: var(--card); }
+.tline { display: flex; gap: 10px; margin-bottom: 10px; }
+.tline .ln { color: var(--muted-foreground); width: 16px; text-align: right; user-select: none; flex-shrink: 0; }
+.tk-kw { color: var(--foreground); font-weight: 600; }
+.tk-str { color: var(--muted-foreground); }
+.tk-com { color: var(--muted-foreground); opacity: .7; }
+.caret { display: inline-block; width: 7px; height: 15px; background: var(--foreground); animation: blink 1s step-end infinite; vertical-align: middle; margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.float-card {
+  position: absolute;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+  font-size: 12.5px; font-weight: 500;
+  animation: float 5s ease-in-out infinite;
+}
+.float-1 { top: -14px; right: -10px; animation-delay: 0s; }
+.float-2 { bottom: 12px; left: -22px; animation-delay: 1.2s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.float-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+
+@media (prefers-reduced-motion: reduce) { .float-card, .caret { animation: none; } }
+
+/* =========================================================
+   5. SOBRE MÍ
+   ========================================================= */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.about-text p { color: var(--muted-foreground); margin-bottom: 18px; font-size: 15.5px; }
+.about-list { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.about-list li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+.about-list li svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stat-card { padding: 26px 22px; }
+.stat-num { font-family: var(--font-mono); font-size: clamp(28px, 3vw, 38px); font-weight: 700; letter-spacing: -0.02em; }
+.stat-label { color: var(--muted-foreground); font-size: 13px; margin-top: 6px; }
+
+/* =========================================================
+   6. STACK TECNOLÓGICO
+   ========================================================= */
+.tech-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.tech-card { padding: 22px 18px; display: flex; flex-direction: column; gap: 14px; transition: transform .2s ease, border-color .2s ease; }
+.tech-card:hover { transform: translateY(-4px); border-color: var(--ring); }
+.tech-mark {
+  width: 42px; height: 42px; border-radius: var(--radius-md);
+  background: var(--secondary); color: var(--secondary-foreground);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-weight: 700; font-size: 12px;
+}
+.tech-card h3 { font-size: 14.5px; }
+.tech-card p { font-size: 12.5px; color: var(--muted-foreground); }
+
+/* =========================================================
+   7. PROYECTOS
+   ========================================================= */
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px; }
+.filter-btn {
+  padding: 9px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 500;
+  border: 1px solid var(--border); color: var(--muted-foreground);
+  transition: all .15s ease;
+}
+.filter-btn:hover { color: var(--foreground); }
+.filter-btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.project-card { overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+.project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.mockup { background: var(--muted); padding: 14px; }
+.mockup-bar { display: flex; gap: 5px; margin-bottom: 12px; }
+.mockup-row { display: flex; gap: 8px; }
+.mockup-side { width: 26%; display: flex; flex-direction: column; gap: 6px; }
+.mockup-side span { height: 8px; border-radius: 3px; background: var(--border); }
+.mockup-side span:nth-child(1) { width: 70%; }
+.mockup-main { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.mockup-kpis { display: flex; gap: 6px; }
+.mockup-kpis div { flex: 1; height: 30px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); }
+.mockup-chart { height: 54px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); position: relative; overflow: hidden; }
+.mockup-chart::after {
+  content: ""; position: absolute; inset: auto 8px 8px 8px; height: 60%;
+  background: linear-gradient(to top, var(--foreground) 0 2px, transparent 2px);
+  background-size: 14% 100%; background-repeat: repeat-x; opacity: .5;
+}
+
+.project-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.project-body h3 { font-size: 19px; }
+.project-body > p { color: var(--muted-foreground); font-size: 14px; }
+.tag-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.feat-list { display: flex; flex-direction: column; gap: 6px; margin: 4px 0; }
+.feat-list li { font-size: 13px; color: var(--muted-foreground); display: flex; gap: 8px; align-items: flex-start; }
+.feat-list li::before { content: "—"; color: var(--foreground); flex-shrink: 0; }
+.project-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 8px; }
+
+/* =========================================================
+   8. SERVICIOS
+   ========================================================= */
+.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.service-card { padding: 26px 22px; }
+.service-icon {
+  width: 40px; height: 40px; border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+}
+.service-icon svg { width: 19px; height: 19px; }
+.service-card h3 { font-size: 15.5px; margin-bottom: 6px; }
+.service-card p { font-size: 13px; color: var(--muted-foreground); }
+
+/* =========================================================
+   9. PROCESO
+   ========================================================= */
+.process-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; position: relative; }
+.process-row::before {
+  content: ""; position: absolute; top: 21px; left: 5%; right: 5%; height: 1px; background: var(--border);
+}
+.process-step { position: relative; padding: 0 12px 0 0; }
+.process-num {
+  width: 42px; height: 42px; border-radius: 50%; background: var(--card);
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 600; margin-bottom: 16px; position: relative; z-index: 1;
+}
+.process-step h4 { font-size: 14.5px; margin-bottom: 6px; }
+.process-step p { font-size: 12.5px; color: var(--muted-foreground); }
+
+/* =========================================================
+   10. EXPERIENCIA
+   ========================================================= */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px; background: var(--border); }
+.timeline-item { position: relative; padding-bottom: 40px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot { position: absolute; left: -28px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--primary); border: 3px solid var(--background); box-shadow: 0 0 0 1px var(--border); }
+.timeline-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.timeline-head h3 { font-size: 17px; }
+.timeline-period { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted-foreground); }
+.timeline-item p { color: var(--muted-foreground); font-size: 14.5px; margin-bottom: 12px; max-width: 620px; }
+
+/* =========================================================
+   11. ESTADÍSTICAS
+   ========================================================= */
+.stats-band { background: var(--foreground); color: var(--background); border-radius: var(--radius-xl); padding: 48px 32px; }
+.stats-inner-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+.stats-inner-grid .stat-num { font-size: clamp(30px, 3.6vw, 44px); }
+.stats-inner-grid .stat-label { color: color-mix(in oklch, var(--background) 60%, transparent); }
+
+/* =========================================================
+   12. CONTACTO
+   ========================================================= */
+.contact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; }
+.contact-title { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 14px; }
+.contact-desc { color: var(--muted-foreground); margin-bottom: 32px; max-width: 420px; }
+.contact-links { display: flex; flex-direction: column; gap: 4px; }
+.contact-link {
+  display: flex; align-items: center; gap: 14px; padding: 14px 4px;
+  border-bottom: 1px solid var(--border); transition: gap .15s ease;
+}
+.contact-link:hover { gap: 18px; }
+.contact-link-icon { width: 36px; height: 36px; border-radius: var(--radius-md); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.contact-link-icon svg { width: 16px; height: 16px; }
+.contact-link-text .label { font-size: 12px; color: var(--muted-foreground); }
+.contact-link-text .value { font-size: 14.5px; font-weight: 500; }
+
+.form-card { padding: 32px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field label { font-size: 13px; font-weight: 500; }
+.field input, .field textarea {
+  padding: 12px 14px; background: var(--input); border: 1px solid var(--border);
+  border-radius: var(--radius-md); font-size: 14px; color: var(--foreground);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 20%, transparent); }
+.field textarea { resize: vertical; min-height: 110px; }
+.field .error-msg { font-size: 12px; color: var(--destructive); display: none; }
+.field.invalid input, .field.invalid textarea { border-color: var(--destructive); }
+.field.invalid .error-msg { display: block; }
+.form-card .btn { width: 100%; margin-top: 6px; }
+.form-note { font-size: 12px; color: var(--muted-foreground); text-align: center; margin-top: 12px; }
+.form-success { display: none; text-align: center; padding: 24px 0; }
+.form-success.show { display: block; }
+.form-success svg { width: 40px; height: 40px; margin: 0 auto 14px; }
+
+/* =========================================================
+   13. FOOTER
+   ========================================================= */
+footer { border-top: 1px solid var(--border); padding: 40px 0; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-inner p { font-size: 13px; color: var(--muted-foreground); }
+.footer-social { display: flex; gap: 10px; }
+.footer-social a { width: 36px; height: 36px; border-radius: var(--radius-md); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; transition: background-color .15s ease; }
+.footer-social a:hover { background: var(--accent); }
+.footer-social svg { width: 15px; height: 15px; }
+
+/* =========================================================
+   14. RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .tech-grid { grid-template-columns: repeat(3, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-row { grid-template-columns: repeat(3, 1fr); row-gap: 32px; }
+  .process-row::before { display: none; }
+}
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { order: -1; max-width: 460px; margin: 0 auto 12px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .project-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .stats-inner-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 16px; }
+}
+
+@media (max-width: 640px) {
+  section { padding: 52px 0; }
+  .tech-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: 1fr; }
+  .process-row { grid-template-columns: repeat(2, 1fr); }
+  .stat-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-actions .btn { flex: 1; }
+  .float-card { display: none; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#inicio" class="logo">
+      <span class="logo-mark">MC</span>
+      Marcelo Calcina
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#tecnologias">Tecnologías</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro/oscuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="#contacto" class="btn btn-primary btn-sm">Contactarme</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="container">
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#tecnologias">Tecnologías</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#contacto" class="btn btn-primary">Contactarme</a>
+  </div>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Desarrollador de software</span>
+        <h1>Construyo <span class="muted-word">sistemas web</span><br>que las empresas realmente usan.</h1>
+        <p class="hero-lede">Diseño y desarrollo sistemas de gestión a la medida.</p>
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+          <a href="#contacto" class="btn btn-outline">Contactarme</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item"><span class="status-dot"></span> Disponible para proyectos</div>
+          <div class="hero-meta-item">📍 Bolivia</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="terminal card" style="position:relative;">
+          <div class="win-chrome">
+            <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+            <span style="margin-left:8px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted-foreground);">developer.php</span>
+          </div>
+          <div class="terminal-body">
+            <div class="tline"><span class="ln">1</span><span><span class="tk-com">// Perfil de desarrollador</span></span></div>
+            <div class="tline"><span class="ln">2</span><span>$developer = [</span></div>
+            <div class="tline"><span class="ln">3</span><span>&nbsp;&nbsp;<span class="tk-kw">'nombre'</span> =&gt; <span class="tk-str">'Marcelo Calcina Mollo'</span>,</span></div>
+            <div class="tline"><span class="ln">6</span><span>];<span class="caret"></span></span></div>
+          </div>
+          <div class="float-card float-1"><span class="float-dot"></span> 5 sistemas entregados</div>
+          <div class="float-card float-2">🗄️ MySQL · MongoDB</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE MÍ ============ -->
+  <section id="sobre-mi">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal about-text">
+          <span class="eyebrow">Sobre mí</span>
+          <h2 style="font-size:clamp(26px,3.2vw,36px);margin-bottom:18px;">Perfil profesional</h2>
+          <ul class="about-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Desarrollo web full-stack</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Sistemas empresariales a medida</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Diseño y administración de bases de datos</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Diseño de interfaces (UI)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Implementación y despliegue de aplicaciones</li>
+          </ul>
+        </div>
+        <div class="reveal stat-grid" id="aboutStats"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECNOLOGÍAS ============ -->
+  <section id="tecnologias">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Stack</span>
+        <h2>Tecnologías que utilizo</h2>
+        <p>Herramientas con las que construyo sistemas confiables, mantenibles y listos para producción.</p>
+      </div>
+      <div class="tech-grid reveal" id="techGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ PROYECTOS ============ -->
+  <section id="proyectos">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Trabajo</span>
+        <h2>Proyectos destacados</h2>
+        <p>Sistemas reales desarrollados para resolver necesidades concretas de gestión.</p>
+      </div>
+      <div class="filter-row reveal" id="filterRow"></div>
+      <div class="project-grid reveal" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS ============ -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Servicios</span>
+        <h2>En qué puedo ayudarte</h2>
+        <p>Soluciones a la medida para digitalizar y ordenar los procesos de tu empresa.</p>
+      </div>
+      <div class="services-grid reveal" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESO ============ -->
+  <section id="proceso">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Metodología</span>
+        <h2>Cómo trabajo</h2>
+        <p>Un proceso claro y ordenado, de la idea inicial al sistema en producción.</p>
+      </div>
+      <div class="process-row reveal" id="processRow"></div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCIA ============ -->
+  <section id="experiencia">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Trayectoria</span>
+        <h2>Experiencia</h2>
+        <p>[Placeholder — reemplaza con tu historial real de proyectos y cargos]</p>
+      </div>
+      <div class="timeline reveal" id="timelineList"></div>
+    </div>
+  </section>
+
+  <!-- ============ ESTADÍSTICAS ============ -->
+  <section id="estadisticas">
+    <div class="container">
+      <div class="stats-band reveal">
+        <div class="stats-inner-grid" id="statsband"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section id="contacto">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <h2 class="contact-title">¿Tienes un proyecto en mente?</h2>
+        <p class="contact-desc">Cuéntame qué necesitas y conversemos cómo convertirlo en un sistema funcional. Respondo en menos de 24 horas.</p>
+        <div class="contact-links" id="contactLinks"></div>
+      </div>
+
+      <div class="reveal card form-card">
+        <form id="contactForm" novalidate>
+          <div id="formSuccess" class="form-success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            <h3 style="margin-bottom:8px;">¡Mensaje listo!</h3>
+            <p style="color:var(--muted-foreground);font-size:14px;">Se abrió WhatsApp con tu mensaje. Solo confirma el envío. Te responderé pronto.</p>
+          </div>
+
+          <div id="formFields">
+            <div class="form-row">
+              <div class="field" id="field-nombre">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                <span class="error-msg">Ingresa tu nombre.</span>
+              </div>
+              <div class="field" id="field-email">
+                <label for="email">Correo</label>
+                <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+                <span class="error-msg">Ingresa un correo válido.</span>
+              </div>
+            </div>
+            <div class="field" id="field-asunto" style="margin-bottom:16px;">
+              <label for="asunto">Asunto</label>
+              <input type="text" id="asunto" name="asunto" placeholder="¿En qué puedo ayudarte?" required>
+              <span class="error-msg">Ingresa un asunto.</span>
+            </div>
+            <div class="field" id="field-mensaje" style="margin-bottom:16px;">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+              <span class="error-msg">Escribe tu mensaje.</span>
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+            <p class="form-note">Al enviar, se abrirá WhatsApp con tu mensaje ya redactado, listo para confirmar.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Marcelo Calcina Mollo. Todos los derechos reservados.</p>
+    <div class="footer-social" id="footerSocial"></div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   DATOS — edita estos arreglos para actualizar el contenido
+   ========================================================= */
+const DATA = {
+  stats: [
+    { value: "+5",  label: "Sistemas entregados" },
+    { value: "+12", label: "Tecnologías dominadas" },
+    { value: "3", label: "Años de experiencia (completar)" },
+    { value: "24/7", label: "Soporte y mantenimiento" },
+  ],
+
+  technologies: [
+    { abbr: "H5",  name: "HTML5",       desc: "Estructura semántica de las interfaces." },
+    { abbr: "C3",  name: "CSS3",        desc: "Diseño visual y maquetación responsive." },
+    { abbr: "JS",  name: "JavaScript",  desc: "Interactividad y lógica en el cliente." },
+    { abbr: "BS",  name: "Bootstrap",   desc: "Componentes UI responsivos y accesibles." },
+    { abbr: "TW",  name: "Tailwind CSS",desc: "Estilizado ágil y consistente de interfaces." },
+    { abbr: "LV",  name: "Laravel",     desc: "Framework backend para aplicaciones robustas." },
+    { abbr: "N",   name: "Node.js",     desc: "Entorno de ejecución de JavaScript en el servidor." },
+    { abbr: "SQL", name: "MySQL",       desc: "Modelado y gestión de bases de datos relacionales." },
+    { abbr: "MS",  name: "SQL Server",  desc: "Motor de base de datos para entornos empresariales." },
+    { abbr: "MDB", name: "MongoDB",     desc: "Base de datos NoSQL orientada a documentos." },
+    { abbr: "PG",  name: "PostgreSQL",  desc: "Base de datos relacional avanzada y de código abierto." },
+    { abbr: "HST", name: "Hostinger",   desc: "Despliegue y alojamiento de aplicaciones en producción." },
+  ],
+
+  filters: ["Todos", "Web", "Sistemas", "Administrativos", "Inventario"],
+
+  projects: [
+    {
+      title: "Control de ingreso y salida de combustible",
+      category: ["Sistemas", "Administrativos"],
+      description: "Sistema web desarrollado para la cooperativa SOCOMIRG que permite gestionar y controlar el ingreso y salida de combustible (diésel y gasolina).",
+      features: ["Registro de personal o vehículo que realiza el consumo", "Historial detallado de movimientos", "Reportes y seguimiento del consumo", "Control administrativo centralizado"],
+      tech: ["Laravel", "MySQL", "Hostinger"],
+      links: { demo: "https://www.youtube.com/watch?v=EkP7bfINOXU", demo_label: "Ver video" },
+    },
+    {
+      title: "Control de comedor mediante QR (v2)",
+      category: ["Sistemas", "Administrativos"],
+      description: "Versión mejorada del sistema de control de acceso al comedor de la cooperativa SOCOMIRG, con identificación automática de horario de desayuno o almuerzo.",
+      features: ["Registro de ingreso mediante código QR", "Identificación automática de horario (desayuno/almuerzo)", "Registro de usuarios y control de accesos", "Historial de consumos y reportes"],
+      tech: ["Laravel", "MySQL", "Hostinger"],
+      links: { demo: "https://www.youtube.com/watch?v=5fhcy5a0ytE", demo_label: "Ver video" },
+    },
+    {
+      title: "Control de inventario — Tienda WAWITAS",
+      category: ["Sistemas", "Inventario"],
+      description: "Aplicación web para la tienda de ropa de bebé WAWITAS que permite gestionar el inventario de productos.",
+      features: ["Control de ingreso y salida de artículos", "Registro actualizado del stock disponible", "Generación de reportes"],
+      tech: ["Laravel", "MySQL", "Hostinger"],
+      links: { demo: "https://www.youtube.com/watch?v=QYODRKQRqRQ", demo_label: "Ver video" },
+    },
+    {
+      title: "Sistema de noticias y sugerencias institucional",
+      category: ["Web", "Administrativos"],
+      description: "Aplicación web para la Escuela Superior de Formación 'José David Berrios', que permite publicar noticias institucionales y recibir sugerencias de estudiantes y personal.",
+      features: ["Publicación de noticias institucionales", "Recepción de sugerencias", "Comunicación interna centralizada"],
+      tech: ["Laravel", "MySQL", "Hostinger"],
+      links: { demo: "https://www.youtube.com/watch?v=hpxkJ4yT5Ms", demo_label: "Ver video" },
+    },
+    {
+      title: "Control de comedor mediante QR (v1)",
+      category: ["Sistemas", "Administrativos"],
+      description: "Primera versión del sistema desarrollado para la cooperativa SOCOMIRG para el control de acceso al comedor de los trabajadores.",
+      features: ["Registro de ingreso mediante código QR", "Identificación automática de horario (desayuno/almuerzo)", "Almacenamiento de registros para control posterior"],
+      tech: ["Laravel", "MySQL", "Hostinger"],
+      links: { demo: "https://www.youtube.com/watch?v=VqULDbbABsc", demo_label: "Ver video" },
+    },
+  ],
+
+  services: [
+    { icon: "code",     title: "Desarrollo de sistemas web",      desc: "Sistemas a medida para procesos internos de tu empresa." },
+    { icon: "layout",   title: "Apps administrativas",            desc: "Paneles y herramientas de gestión para tu equipo." },
+    { icon: "box",      title: "Sistemas de inventario",          desc: "Control de stock, movimientos y reportes de almacén." },
+    { icon: "globe",    title: "Desarrollo de páginas web",       desc: "Sitios institucionales rápidos y bien estructurados." },
+    { icon: "qr",       title: "Integración de códigos QR",       desc: "Control de acceso y validaciones mediante QR." },
+    { icon: "database", title: "Bases de datos",                  desc: "MySQL, SQL Server, MongoDB y PostgreSQL." },
+    { icon: "wrench",   title: "Mantenimiento de sistemas",       desc: "Actualización y soporte continuo de aplicaciones." },
+    { icon: "cloud",    title: "Despliegue y configuración",      desc: "Puesta en producción de tus aplicaciones web." },
+  ],
+
+  process: [
+    { n: "01", title: "Análisis",        desc: "Entiendo el proceso actual y los requerimientos reales." },
+    { n: "02", title: "Diseño",          desc: "Defino la estructura de datos y la interfaz." },
+    { n: "03", title: "Desarrollo",      desc: "Construyo el sistema en iteraciones controladas." },
+    { n: "04", title: "Pruebas",         desc: "Verifico funcionalidad, datos y casos límite." },
+    { n: "05", title: "Implementación",  desc: "Despliego el sistema en el entorno de producción." },
+    { n: "06", title: "Mantenimiento",   desc: "Doy soporte y evoluciono el sistema con el tiempo." },
+  ],
+
+  experience: [
+    { role: "[Cargo / Institución — Placeholder]", period: "[Periodo]", desc: "[Describe brevemente tu rol y responsabilidades. Puedes usar tus 5 proyectos de SOCOMIRG, WAWITAS y la Escuela Superior como base.]", tech: ["Laravel", "MySQL"] },
+  ],
+
+  contact: [
+    { icon: "whatsapp", label: "WhatsApp",  value: "+591 63709603",  href: "https://wa.me/59163709603" },
+    { icon: "mail",     label: "Correo",    value: "marcelowilliamscalcinamollo@gmail.com", href: "mailto:marcelowilliamscalcinamollo@gmail.com" },
+    { icon: "linkedin", label: "LinkedIn",  value: "Marcelo Williams Calcina Mollo", href: "https://www.linkedin.com/in/marcelo-williams-calcina-mollo-883535124/" },
+    { icon: "facebook", label: "Facebook",  value: "marcelowilliams.calcinamollo", href: "https://www.facebook.com/marcelowilliams.calcinamollo" },
+    { icon: "x",        label: "X (Twitter)", value: "@Wil22262Marcelo", href: "https://x.com/Wil22262Marcelo" },
+    { icon: "youtube",  label: "YouTube",   value: "@Chelo-rp3gv", href: "https://www.youtube.com/@Chelo-rp3gv/playlists" },
+  ],
+};
+
+/* =========================================================
+   ICONOS — set mínimo monocromático inline
+   ========================================================= */
+const ICONS = {
+  code: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+  box: '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+  qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20v.01"/>',
+  database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>',
+  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L2 19v3h3l7.3-7.3a4 4 0 0 0 5.4-5.4l-3 3-3-3z"/>',
+  cloud: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+  whatsapp: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
+  github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>',
+  linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+  facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  x: '<path d="M4 4l16 16M20 4L4 20"/>',
+  youtube: '<path d="M22.5 6.2a3 3 0 0 0-2.1-2.1C18.5 3.5 12 3.5 12 3.5s-6.5 0-8.4.6A3 3 0 0 0 1.5 6.2 31 31 0 0 0 1 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 8.4.6 8.4.6s6.5 0 8.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23 12a31 31 0 0 0-.5-5.8z"/><path d="M9.8 15.5V8.5L15.8 12z" fill="currentColor" stroke="none"/>',
+};
+const svg = (path, sw=2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+document.getElementById("aboutStats").innerHTML = DATA.stats.map(s => `
+  <div class="stat-card card">
+    <div class="stat-num">${s.value}</div>
+    <div class="stat-label">${s.label}</div>
+  </div>`).join("");
+
+document.getElementById("statsband").innerHTML = DATA.stats.map(s => `
+  <div>
+    <div class="stat-num">${s.value}</div>
+    <div class="stat-label">${s.label}</div>
+  </div>`).join("");
+
+document.getElementById("techGrid").innerHTML = DATA.technologies.map(t => `
+  <div class="tech-card card">
+    <div class="tech-mark">${t.abbr}</div>
+    <div>
+      <h3>${t.name}</h3>
+      <p>${t.desc}</p>
+    </div>
+  </div>`).join("");
+
+function renderProjects(filter) {
+  const list = filter === "Todos" ? DATA.projects : DATA.projects.filter(p => p.category.includes(filter));
+  document.getElementById("projectGrid").innerHTML = list.map(p => `
+    <article class="project-card card">
+      <div class="mockup">
+        <div class="win-chrome" style="border:none;padding:0 0 10px 0;">
+          <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+        </div>
+        <div class="mockup-row">
+          <div class="mockup-side"><span></span><span></span><span></span><span></span></div>
+          <div class="mockup-main">
+            <div class="mockup-kpis"><div></div><div></div><div></div></div>
+            <div class="mockup-chart"></div>
+          </div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="tag-row">${p.category.map(c => `<span class="badge">${c}</span>`).join("")}</div>
+        <h3>${p.title}</h3>
+        <p>${p.description}</p>
+        <ul class="feat-list">${p.features.slice(0,4).map(f => `<li>${f}</li>`).join("")}</ul>
+        <div class="tag-row">${p.tech.map(t => `<span class="badge">${t}</span>`).join("")}</div>
+        <div class="project-actions">
+          <a href="${p.links.demo}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="flex:1;">${p.links.demo_label || "Ver proyecto"}</a>
+          ${p.links.code ? `<a href="${p.links.code}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="flex:1;">Ver código</a>` : ""}
+        </div>
+      </div>
+    </article>`).join("");
+}
+document.getElementById("filterRow").innerHTML = DATA.filters.map((f,i) => `
+  <button class="filter-btn ${i===0?'active':''}" data-filter="${f}">${f}</button>`).join("");
+document.getElementById("filterRow").addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderProjects(btn.dataset.filter);
+});
+renderProjects("Todos");
+
+document.getElementById("servicesGrid").innerHTML = DATA.services.map(s => `
+  <div class="service-card card">
+    <div class="service-icon">${svg(ICONS[s.icon])}</div>
+    <h3>${s.title}</h3>
+    <p>${s.desc}</p>
+  </div>`).join("");
+
+document.getElementById("processRow").innerHTML = DATA.process.map(s => `
+  <div class="process-step">
+    <div class="process-num">${s.n}</div>
+    <h4>${s.title}</h4>
+    <p>${s.desc}</p>
+  </div>`).join("");
+
+document.getElementById("timelineList").innerHTML = DATA.experience.map(e => `
+  <div class="timeline-item">
+    <span class="timeline-dot"></span>
+    <div class="timeline-head">
+      <h3>${e.role}</h3>
+      <span class="timeline-period">${e.period}</span>
+    </div>
+    <p>${e.desc}</p>
+    <div class="tag-row">${e.tech.map(t => `<span class="badge">${t}</span>`).join("")}</div>
+  </div>`).join("");
+
+document.getElementById("contactLinks").innerHTML = DATA.contact.map(c => `
+  <a href="${c.href}" class="contact-link" target="_blank" rel="noopener">
+    <span class="contact-link-icon">${svg(ICONS[c.icon])}</span>
+    <span class="contact-link-text"><div class="label">${c.label}</div><div class="value">${c.value}</div></span>
+  </a>`).join("");
+
+document.getElementById("footerSocial").innerHTML = DATA.contact
+  .filter(c => c.icon !== "whatsapp")
+  .map(c => `<a href="${c.href}" aria-label="${c.label}" target="_blank" rel="noopener">${svg(ICONS[c.icon])}</a>`)
+  .join("");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* =========================================================
+   THEME
+   ========================================================= */
+const root = document.documentElement;
+const savedTheme = localStorage.getItem("theme");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+if (savedTheme === "dark" || (!savedTheme && prefersDark)) root.classList.add("dark");
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  root.classList.toggle("dark");
+  localStorage.setItem("theme", root.classList.contains("dark") ? "dark" : "light");
+});
+
+/* =========================================================
+   MOBILE MENU
+   ========================================================= */
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+hamburgerBtn.addEventListener("click", () => {
+  const isOpen = mobileMenu.classList.toggle("open");
+  hamburgerBtn.setAttribute("aria-expanded", isOpen);
+});
+mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  mobileMenu.classList.remove("open");
+  hamburgerBtn.setAttribute("aria-expanded", "false");
+}));
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in-view"));
+}
+
+/* =========================================================
+   FORMULARIO — validación visual (demo frontend)
+   ========================================================= */
+const form = document.getElementById("contactForm");
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  let valid = true;
+  const fields = [
+    { id: "nombre", test: v => v.trim().length > 1 },
+    { id: "email", test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+    { id: "asunto", test: v => v.trim().length > 2 },
+    { id: "mensaje", test: v => v.trim().length > 5 },
+  ];
+  fields.forEach(f => {
+    const input = document.getElementById(f.id);
+    const wrapper = document.getElementById("field-" + f.id);
+    const ok = f.test(input.value);
+    wrapper.classList.toggle("invalid", !ok);
+    if (!ok) valid = false;
+  });
+  if (!valid) return;
+
+  const nombre = document.getElementById("nombre").value.trim();
+  const asunto = document.getElementById("asunto").value.trim();
+  const mensaje = document.getElementById("mensaje").value.trim();
+  const numero = "59163709603"; // WhatsApp de Marcelo Calcina Mollo
+  const texto = encodeURIComponent(`Hola, mi nombre es ${nombre}.\n\nAsunto: ${asunto}\n\nMensaje:\n${mensaje}`);
+  window.open(`https://wa.me/${numero}?text=${texto}`, "_blank");
+
+  document.getElementById("formFields").style.display = "none";
+  document.getElementById("formSuccess").classList.add("show");
+  form.reset();
+});
+</script>
+</body>
+</html>
