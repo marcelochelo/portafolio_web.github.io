@@ -428,19 +428,6 @@ section { padding: clamp(64px, 9vw, 128px) 0; }
 .process-step p { font-size: 12.5px; color: var(--muted-foreground); }
 
 /* =========================================================
-   10. EXPERIENCIA
-   ========================================================= */
-.timeline { position: relative; padding-left: 28px; }
-.timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px; background: var(--border); }
-.timeline-item { position: relative; padding-bottom: 40px; }
-.timeline-item:last-child { padding-bottom: 0; }
-.timeline-dot { position: absolute; left: -28px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--primary); border: 3px solid var(--background); box-shadow: 0 0 0 1px var(--border); }
-.timeline-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-.timeline-head h3 { font-size: 17px; }
-.timeline-period { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted-foreground); }
-.timeline-item p { color: var(--muted-foreground); font-size: 14.5px; margin-bottom: 12px; max-width: 620px; }
-
-/* =========================================================
    11. ESTADÍSTICAS
    ========================================================= */
 .stats-band { background: var(--foreground); color: var(--background); border-radius: var(--radius-xl); padding: 48px 32px; }
@@ -546,7 +533,6 @@ footer { border-top: 1px solid var(--border); padding: 40px 0; }
       <a href="#tecnologias">Tecnologías</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#servicios">Servicios</a>
-      <a href="#experiencia">Experiencia</a>
       <a href="#contacto">Contacto</a>
     </nav>
 
@@ -570,7 +556,6 @@ footer { border-top: 1px solid var(--border); padding: 40px 0; }
     <a href="#tecnologias">Tecnologías</a>
     <a href="#proyectos">Proyectos</a>
     <a href="#servicios">Servicios</a>
-    <a href="#experiencia">Experiencia</a>
     <a href="#contacto">Contacto</a>
     <a href="#contacto" class="btn btn-primary">Contactarme</a>
   </div>
@@ -679,18 +664,6 @@ footer { border-top: 1px solid var(--border); padding: 40px 0; }
         <p>Un proceso claro y ordenado, de la idea inicial al sistema en producción.</p>
       </div>
       <div class="process-row reveal" id="processRow"></div>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCIA ============ -->
-  <section id="experiencia">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Trayectoria</span>
-        <h2>Experiencia</h2>
-        <p>[Placeholder — reemplaza con tu historial real de proyectos y cargos]</p>
-      </div>
-      <div class="timeline reveal" id="timelineList"></div>
     </div>
   </section>
 
@@ -851,10 +824,6 @@ const DATA = {
     { n: "06", title: "Mantenimiento",   desc: "Doy soporte y evoluciono el sistema con el tiempo." },
   ],
 
-  experience: [
-    { role: "[Cargo / Institución — Placeholder]", period: "[Periodo]", desc: "[Describe brevemente tu rol y responsabilidades. Puedes usar tus 5 proyectos de SOCOMIRG, WAWITAS y la Escuela Superior como base.]", tech: ["Laravel", "MySQL"] },
-  ],
-
   contact: [
     { icon: "whatsapp", label: "WhatsApp",  value: "+591 63709603",  href: "https://wa.me/59163709603" },
     { icon: "mail",     label: "Correo",    value: "marcelowilliamscalcinamollo@gmail.com", href: "mailto:marcelowilliamscalcinamollo@gmail.com" },
@@ -963,17 +932,6 @@ document.getElementById("processRow").innerHTML = DATA.process.map(s => `
     <div class="process-num">${s.n}</div>
     <h4>${s.title}</h4>
     <p>${s.desc}</p>
-  </div>`).join("");
-
-document.getElementById("timelineList").innerHTML = DATA.experience.map(e => `
-  <div class="timeline-item">
-    <span class="timeline-dot"></span>
-    <div class="timeline-head">
-      <h3>${e.role}</h3>
-      <span class="timeline-period">${e.period}</span>
-    </div>
-    <p>${e.desc}</p>
-    <div class="tag-row">${e.tech.map(t => `<span class="badge">${t}</span>`).join("")}</div>
   </div>`).join("");
 
 document.getElementById("contactLinks").innerHTML = DATA.contact.map(c => `
